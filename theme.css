@@ -86,7 +86,7 @@ body,
 .marimo-cell:has(
     .output-area :is(marimo-ui-element, svg, img, canvas, table)
   ):not(:has(.output-area .markdown)) {
-  margin-block: 2rem;
+  margin-block: 3rem;
 }
 
 /* --- Markdown typography ------------------------------------------------- */
