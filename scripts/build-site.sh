@@ -21,8 +21,11 @@ if [ -d "$root/site" ]; then cp -r "$root/site/." "$out/"; fi
 for f in "$root"/notebooks/*.py; do
   name=$(basename "$f" .py)
   # Run from notebooks/ so marimo finds head.html next to the notebook.
+  # --execute runs the notebook at build time and embeds its outputs, so
+  # readers see the content immediately instead of a blank page while
+  # Pyodide boots and runs every cell (10-20 s on a phone).
   (cd "$root/notebooks" && uvx "$marimo" export html-wasm "$name.py" \
-    -o "$out/$name" --mode run)
+    -o "$out/$name" --mode run --execute)
   # Replace marimo's default icons with ours (same file names).
   cp "$root"/site/favicon.svg "$root"/site/favicon.ico \
      "$root"/site/apple-touch-icon.png "$out/$name/"
