@@ -104,6 +104,52 @@
       footer {
         margin-top: 3rem;
         font-size: 0.875rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+      }
+
+      /* Animated sandworm doodle. Pinned to the bottom-right corner when the
+         window is wide enough to keep it clear of the content column;
+         otherwise it sits in the footer next to the copyright. */
+      .worm-doodle { width: min(20rem, 60vw); height: auto; flex: none; color: var(--text); }
+      @media (min-width: 84rem) {
+        .worm-doodle {
+          position: fixed;
+          right: 1.5rem;
+          bottom: 1rem;
+          width: 20rem;
+          pointer-events: none;
+        }
+      }
+      .worm-doodle .ink { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .worm-doodle .thin { stroke-width: 1.1; }
+      .worm-doodle .hair { stroke-width: 0.7; }
+      .worm-doodle .soft-ink { stroke: #9a9a9a; }
+      .worm-doodle .paper { fill: var(--page); }
+      .worm-doodle .dot { fill: currentColor; stroke: none; }
+      .worm-doodle .rise { transform-box: view-box; transform-origin: 172px 150px; animation: wd-rise 7s cubic-bezier(.45,0,.3,1) infinite; }
+      @keyframes wd-rise {
+      0%, 8%   { transform: translateY(118px) rotate(14deg); }
+      34%      { transform: translateY(-3px) rotate(-1.5deg); }
+      40%, 62% { transform: translateY(0) rotate(0); }
+      88%,100% { transform: translateY(118px) rotate(14deg); }
+      }
+      .worm-doodle .burst { opacity: 0; transform-box: view-box; transform-origin: 162px 126px; animation: wd-burst 7s ease-out infinite; }
+      @keyframes wd-burst {
+      0%, 10% { opacity: 0; transform: scale(.4); }
+      16%     { opacity: 1; }
+      34%     { opacity: 0; transform: scale(1.25) translateY(-6px); }
+      66%     { opacity: 0; transform: scale(.5); }
+      74%     { opacity: 1; }
+      92%,100%{ opacity: 0; transform: scale(1.2) translateY(-4px); }
+      }
+      .worm-doodle .flap { transform-box: fill-box; transform-origin: 100% 0; animation: wd-flap 1.4s ease-in-out infinite alternate; }
+      @keyframes wd-flap { from { transform: skewY(0deg) scaleX(1); } to { transform: skewY(-6deg) scaleX(.9); } }
+      @media (prefers-reduced-motion: reduce) {
+      .worm-doodle .rise, .worm-doodle .burst, .worm-doodle .flap { animation: none; }
+      .worm-doodle .burst { opacity: 0; }
       }
     </style>
   </head>
@@ -162,7 +208,61 @@
         </li>
       </ul>
 
-      <footer>© Filip Melka 2026</footer>
+      <footer>
+        <span>© Filip Melka 2026</span>
+        <svg class="worm-doodle" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+        <filter id="wd-wobble"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter>
+        <g filter="url(#wd-wobble)">
+        <clipPath id="wd-above-sand"><path d="M0 0 H200 V129 Q178 121 154 128 L150 126 Q130 114 104 118 L0 118 Z"/></clipPath>
+        <g clip-path="url(#wd-above-sand)"><g class="rise">
+        <path class="ink paper" d="M132 22 C168 10 186 60 190 128 L154 128 C152 104 146 84 132 70 Z" style="stroke:none"/>
+        <path class="ink" d="M132 22 C168 10 186 60 190 128"/>
+        <path class="ink" d="M132 70 C146 84 152 104 154 128"/>
+        <path class="ink hair soft-ink" d="M149.5 24.9 l-6 4"/><path class="ink hair soft-ink" d="M155.3 28 l-6 4"/><path class="ink hair soft-ink" d="M160.6 32.5 l-6 4"/><path class="ink hair soft-ink" d="M165.5 38.5 l-6 4"/><path class="ink hair soft-ink" d="M169.8 45.7 l-6 4"/><path class="ink hair soft-ink" d="M173.7 54.1 l-6 4"/><path class="ink hair soft-ink" d="M177.2 63.7 l-6 4"/><path class="ink hair soft-ink" d="M180.1 74.3 l-6 4"/><path class="ink hair soft-ink" d="M182.6 85.8 l-6 4"/><path class="ink hair soft-ink" d="M184.7 98.1 l-6 4"/><path class="ink hair soft-ink" d="M186.4 111.2 l-6 4"/>
+        <path class="ink thin" d="M153.2 22.6 Q152.5 52.7 140.1 80.1"/>
+        <path class="ink thin" d="M166.8 34.5 Q161.6 64.2 145.2 89.6"/>
+        <path class="ink hair soft-ink" d="M153.9 40.9 L157.4 44.3"/>
+        <path class="ink hair soft-ink" d="M149.9 55.1 L152.7 58.3"/>
+        <path class="ink hair soft-ink" d="M145.9 69.2 L148.1 72.3"/>
+        <path class="ink thin" d="M177.3 55.1 Q168.2 80.8 149.1 100"/>
+        <path class="ink hair soft-ink" d="M164.5 54.6 L167.1 60"/>
+        <path class="ink hair soft-ink" d="M158.5 67.5 L160.7 72.1"/>
+        <path class="ink hair soft-ink" d="M152.5 80.3 L154.2 84.2"/>
+        <path class="ink thin" d="M184.6 82.8 Q172.2 101.6 151.8 111.4"/>
+        <path class="ink hair soft-ink" d="M172.4 74.6 L174.3 81.7"/>
+        <path class="ink hair soft-ink" d="M164.9 84.4 L166.5 90.3"/>
+        <path class="ink hair soft-ink" d="M157.5 94.2 L158.7 98.9"/>
+        <path class="ink thin" d="M188.8 112 Q172.8 122.9 153.4 122.3"/>
+        <path class="ink hair soft-ink" d="M177.7 98.6 L178.7 106"/>
+        <path class="ink hair soft-ink" d="M169.2 104.1 L170.1 110.2"/>
+        <path class="ink hair soft-ink" d="M160.8 109.7 L161.5 114.3"/>
+        <path class="ink paper" d="M136.6 56.9 Q136 62.2 131.4 64.2 Q129.4 69.2 124.8 69.7 Q121.5 74 117.2 72.9 Q113.1 76.1 109.6 73.4 Q105 75.2 102.6 71.3 Q98 71.4 96.9 66.7 Q92.7 65.2 93 60 Q89.7 57.1 91.4 52 Q89.2 47.9 92.3 43.4 Q91.4 38.5 95.4 35.1 Q96 29.8 100.6 27.8 Q102.6 22.8 107.2 22.3 Q110.5 18 114.8 19.1 Q118.9 15.9 122.4 18.6 Q127 16.8 129.4 20.7 Q134 20.6 135.1 25.3 Q139.3 26.8 139 32 Q142.3 34.9 140.6 40 Q142.8 44.1 139.7 48.6 Q140.6 53.5 136.6 56.9 Z"/>
+        <ellipse class="ink" cx="116" cy="46" rx="22" ry="27" transform="rotate(28 116 46)"/>
+        <ellipse class="ink thin" cx="116" cy="46" rx="16.7" ry="20.5" transform="rotate(28 116 46)"/>
+        <ellipse class="ink thin" cx="116" cy="46" rx="11.4" ry="14" transform="rotate(28 116 46)"/>
+        <ellipse class="ink thin" cx="116" cy="46" rx="6.6" ry="8.1" transform="rotate(28 116 46)"/>
+        <path class="ink hair" d="M136 53.7 L131.4 54.2 L133.5 58.3 M132.2 60.1 L127.9 59.1 L128.8 64 M127.2 65.4 L123.5 63.1 L123.1 68.2 M121.3 69.2 L118.5 65.6 L116.8 70.7 M114.9 71 L113.3 66.5 L110.4 71.1 M108.6 70.9 L108.3 65.8 L104.5 69.5 M102.9 68.7 L103.9 63.5 L99.5 66 M98.3 64.7 L100.5 59.7 L95.9 60.9 M95.1 59.1 L98.4 54.9 L93.9 54.6 M93.6 52.5 L97.7 49.3 L93.6 47.6 M93.9 45.4 L98.4 43.5 L95.2 40.4 M96 38.3 L100.6 37.8 L98.5 33.7 M99.8 31.9 L104.1 32.9 L103.2 28 M104.8 26.6 L108.5 28.9 L108.9 23.8 M110.7 22.8 L113.5 26.4 L115.2 21.3 M117.1 21 L118.7 25.5 L121.6 20.9 M123.4 21.1 L123.7 26.2 L127.5 22.5 M129.1 23.3 L128.1 28.5 L132.5 26 M133.7 27.3 L131.5 32.3 L136.1 31.1 M136.9 32.9 L133.6 37.1 L138.1 37.4 M138.4 39.5 L134.3 42.7 L138.4 44.4 M138.1 46.6 L133.6 48.5 L136.8 51.6 "/>
+        <path class="ink hair" d="M129.7 54.6 L125 54 L126.5 59 M124.8 60.5 L120.9 57.8 L120.5 63.4 M118.5 64.2 L116.1 59.8 L113.8 65.1 M111.9 65.1 L111.3 59.7 L107.5 64 M105.8 63.1 L107.2 57.6 L102.5 60.1 M101.3 58.5 L104.5 53.6 L99.5 54.1 M99.1 52 L103.5 48.5 L99 46.8 M99.4 44.6 L104.4 43 L101.2 39.4 M102.3 37.4 L107 38 L105.5 33 M107.2 31.5 L111.1 34.2 L111.5 28.6 M113.5 27.8 L115.9 32.2 L118.2 26.9 M120.1 26.9 L120.7 32.3 L124.5 28 M126.2 28.9 L124.8 34.4 L129.5 31.9 M130.7 33.5 L127.5 38.4 L132.5 37.9 M132.9 40 L128.5 43.5 L133 45.2 M132.6 47.4 L127.6 49 L130.8 52.6 "/>
+        <path class="ink hair" d="M126.8 48.9 L122.1 49.2 L124.5 53.3 M123.1 54.9 L119.3 52.5 L119.3 57.8 M117.5 58.5 L115.6 54.1 L113.2 59.1 M111.5 58.8 L112 53.4 L107.9 56.9 M106.7 55.6 L109.5 50.8 L104.8 51.8 M104.4 49.8 L108.8 46.9 L104.6 45.1 M105.2 43.1 L109.9 42.8 L107.5 38.7 M108.9 37.1 L112.7 39.5 L112.7 34.2 M114.5 33.5 L116.4 37.9 L118.8 32.9 M120.5 33.2 L120 38.6 L124.1 35.1 M125.3 36.4 L122.5 41.2 L127.2 40.2 M127.6 42.2 L123.2 45.1 L127.4 46.9 "/>
+        <ellipse class="dot" cx="116" cy="46" rx="3.5" ry="4.3" transform="rotate(28 116 46)"/>
+        </g></g>
+        <g class="burst">
+        <path class="ink thin soft-ink" d="M150 116 l-8 -10 M158 112 l2 -12 M168 114 l8 -10 M146 122 l-10 -4 M176 122 l10 -4"/>
+        <circle class="dot" cx="163.6" cy="104.2" r="1.1"/><circle class="dot" cx="151.4" cy="107.6" r="0.6"/><circle class="dot" cx="150" cy="108.6" r="0.9"/><circle class="dot" cx="161.1" cy="119.8" r="0.7"/><circle class="dot" cx="179.1" cy="100.3" r="1.2"/><circle class="dot" cx="164.1" cy="107.4" r="1"/><circle class="dot" cx="179.7" cy="123" r="0.8"/><circle class="dot" cx="140.5" cy="100.3" r="1.1"/><circle class="dot" cx="173.8" cy="116" r="0.7"/><circle class="dot" cx="164.4" cy="96.8" r="0.7"/><circle class="dot" cx="153.8" cy="123.1" r="1"/><circle class="dot" cx="179" cy="97.3" r="0.8"/><circle class="dot" cx="143.6" cy="103.3" r="0.7"/><circle class="dot" cx="182.3" cy="105.2" r="0.9"/><circle class="dot" cx="170.1" cy="120.8" r="1.2"/><circle class="dot" cx="166.1" cy="110" r="1.1"/>
+        </g>
+        <path class="ink" d="M4 120 Q30 98 58 112 Q80 122 104 118 Q130 114 150 126 M154 128 Q170 120 196 128"/>
+        <path class="ink thin soft-ink" d="M10 134 Q100 126 194 136"/>
+        <g transform="translate(36 86)">
+        <g class="flap"><path class="ink thin paper" d="M5 6 Q-4 10 -9 18 L-6 17 L-5 20 L-2 17 L3 18 Z"/></g>
+        <path class="ink paper" d="M3 4 Q3 -2 6 -2 Q9 -2 9 4 L10 18 L2 18 Z"/>
+        <path class="ink thin" d="M4 18 L4 23 M8 18 L8 23"/>
+        <path class="ink thin" d="M10 9 L13 4"/>
+        <path class="ink thin" d="M14 -6 L13 24"/>
+        </g>
+        <g class="dot"><ellipse cx="24" cy="111" rx="1.6" ry=".8"/><ellipse cx="16" cy="114" rx="1.6" ry=".8"/><ellipse cx="8" cy="119" rx="1.6" ry=".8"/></g>
+        </g>
+        </svg>
+      </footer>
     </main>
   </body>
 </html>
